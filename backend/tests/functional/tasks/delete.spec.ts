@@ -7,7 +7,7 @@ import testUtils from '@adonisjs/core/services/test_utils'
  * `DELETE /api/v1/tasks/:id`. La spec viva todavía no tiene un requisito de
  * borrado: la fuente es la historia
  * `docs/backlog/E2-gestion-tareas/us-borrar-tarea.md` (CA-1, CA-3, CA-10 y
- * CA-11, las que se pueden comprobar desde la API).
+ * CA-11).
  */
 test.group('Tasks | borrado', (group) => {
   group.each.setup(() => testUtils.db().withGlobalTransaction())
@@ -26,7 +26,7 @@ test.group('Tasks | borrado', (group) => {
   }
 
   test('borra la tarea y responde 204 sin cuerpo', async ({ client, assert }) => {
-    const ada = await cuenta('ada@example.com')
+    const ada = await cuenta('ada.borrado@example.com')
     const tarea = await tareaDe(ada)
     const otra = await tareaDe(ada)
 
@@ -41,8 +41,8 @@ test.group('Tasks | borrado', (group) => {
   })
 
   test('se puede borrar una tarea ajena', async ({ client, assert }) => {
-    const tarea = await tareaDe(await cuenta('ada@example.com'))
-    const grace = await cuenta('grace@example.com')
+    const tarea = await tareaDe(await cuenta('ada.borrado@example.com'))
+    const grace = await cuenta('grace.borrado@example.com')
 
     const respuesta = await client
       .delete(`/api/v1/tasks/${tarea.id}`)
@@ -53,7 +53,7 @@ test.group('Tasks | borrado', (group) => {
   })
 
   test('sin sesión responde 401 y no borra nada', async ({ client, assert }) => {
-    const tarea = await tareaDe(await cuenta('ada@example.com'))
+    const tarea = await tareaDe(await cuenta('ada.borrado@example.com'))
 
     const respuesta = await client.delete(`/api/v1/tasks/${tarea.id}`)
 
@@ -62,7 +62,7 @@ test.group('Tasks | borrado', (group) => {
   })
 
   test('borrar una tarea que ya no existe responde 404', async ({ client }) => {
-    const ada = await cuenta('ada@example.com')
+    const ada = await cuenta('ada.borrado@example.com')
     const tarea = await tareaDe(ada)
     const token = await tokenDe(ada)
     const ruta = `/api/v1/tasks/${tarea.id}`

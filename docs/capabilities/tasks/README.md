@@ -181,7 +181,9 @@ curl -s -X PUT http://localhost:3333/api/v1/tasks/1/due-date \
   -d '{"dueDate":"2026-08-19","today":"2026-08-20"}'
 
 # 7. Borrarla — 204 sin cuerpo; no se puede deshacer
-curl -i -X DELETE http://localhost:3333/api/v1/tasks/1 -H "Authorization: Bearer $TOKEN"
+# Pon en ID el `id` que devolvió el paso 2: en una base con datos, la 1 puede ser otra tarea
+ID=
+curl -i -X DELETE "http://localhost:3333/api/v1/tasks/$ID" -H "Authorization: Bearer $TOKEN"
 ```
 
 Ojo: esto **escribe en la base de datos de desarrollo**. Para dejarla como estaba, `node ace
